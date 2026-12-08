@@ -1,146 +1,118 @@
-// All text and data for the site. The page is drawn from this one object.
-// Delete a key (or take its name out of `order`) to remove that section.
-// Placeholder content for a made-up bakery: replace all of it.
+// The whole site: words, sections, look and pictures. Sample content for a made-up bike
+// workshop: replace all of it. README.md lists every option, drawing and icon.
 export const site = {
-  name: "Larkspur Bakery",
-  tagline: "Bread, pastries and coffee, baked before sunrise.",
-  accent: "", // optional CSS colour that overrides --accent in styles.css, e.g. "#2f6f4f"
+  name: "Kestrel Cycle Works",
+  tagline: "Bike repairs, servicing and custom builds.", // also the tab title and search description
+  look: "bold", // editorial | bold | soft | clean | mono | elegant
+  accent: "", // any CSS colour, e.g. "#2f6f4f". Empty keeps the look's own colour.
+  mode: "auto", // auto | light | dark
+  cta: { label: "Book a service", href: "#contact" }, // button in the header
 
-  // Overall section style: "editorial" (numbered headings, fine rules, no boxes)
-  // or "soft" (centred headings, rounded cards with shadows).
-  look: "editorial",
-
-  // Sections render in this order. Each name is a key below.
-  // Any section can also set tone: "plain" | "tint" | "contrast" for its background.
-  order: ["hero", "features", "about", "gallery", "testimonials", "pricing", "faq", "contact"],
-
-  nav: [
-    { label: "Menu", href: "#features" },
-    { label: "Our story", href: "#about" },
-    { label: "Gallery", href: "#gallery" },
-    { label: "Prices", href: "#pricing" },
-    { label: "Questions", href: "#faq" },
-  ],
-  navCta: { label: "Order ahead", href: "#contact" },
+  // Sections appear in this order. Delete a name to hide that section.
+  order: ["hero", "services", "about", "gallery", "team", "testimonials", "pricing", "hours", "faq", "banner", "contact"],
 
   hero: {
-    layout: "split", // "split" (text beside the artwork) or "centered" (text above a row of artwork)
-    eyebrow: "Open daily from 7am",
-    title: "Baked fresh every morning, *down the street* from you.", // *stars* mark the highlighted words
-    text: "Slow-risen sourdough, buttery croissants and strong coffee, made in small batches by a team that knows your name.",
-    primary: { label: "See what's baking", href: "#features" },
-    secondary: { label: "Find us", href: "#contact" },
-    notes: ["Stone oven", "Local flour", "Open 7 days"],
-    // Small card floating over the artwork. Delete it if you do not need it.
-    card: { label: "Today's bake", title: "Seeded rye and cardamom buns", text: "Out of the oven at 7:30am" },
-    // image: "photo.jpg", // a real photo in public/ replaces the generated artwork
+    layout: "split", // split (words beside the picture) | poster (huge centred words, pictures below)
+    eyebrow: "Open today until 6pm",
+    title: "Fixed by *Friday*, or it's free.", // *stars* highlight words
+    text: "Drop your bike in on the way to work. We fix everything from school bikes to race machines.",
+    primary: { label: "Book a service", href: "#contact" },
+    secondary: { label: "See prices", href: "#pricing" },
+    facts: [
+      { value: "8 to 6", label: "Monday to Saturday" },
+      { value: "$45", label: "Basic tune-up" },
+      { value: "(555) 010-0123", label: "Call the workshop", href: "tel:+15550100123" },
+    ],
+    art: ["bike", "wrench", "gear"], // 1 to 3 drawings, or image: "photo.jpg"
   },
 
-  features: {
-    eyebrow: "Menu",
-    title: "A short menu, *done well*",
-    intro: "Everything is mixed, shaped and baked on site, and when it is gone it is gone.",
-    // icon: wheat, cup, cake, leaf, star, heart, clock, pin, chat, bag, check
+  services: {
+    eyebrow: "Services",
+    title: "Whatever it needs, *we do it*",
+    intro: "Every job starts with a free check and a fixed quote.",
     items: [
-      { icon: "wheat", title: "Sourdough", text: "Long-fermented loaves with a crisp crust and a soft, tangy crumb." },
-      { icon: "cup", title: "Pastries and coffee", text: "Croissants, morning buns and seasonal fruit tarts, with coffee to match." },
-      { icon: "cake", title: "Celebration cakes", text: "Custom cakes for birthdays and weddings. Order a week ahead." },
-      { icon: "leaf", title: "Vegan and gluten-free", text: "A daily rotation of treats that everyone at the table can share." },
+      { icon: "wrench", title: "Tune-up", text: "Gears, brakes, bearings and a full safety check.", price: "$45" },
+      { icon: "bolt", title: "E-bike care", text: "Battery health, motor diagnostics and firmware.", price: "$80" },
+      { icon: "sparkle", title: "Full rebuild", text: "Stripped to the frame, cleaned and rebuilt.", price: "$190", per: "plus parts" },
     ],
   },
 
   about: {
-    tone: "tint",
-    eyebrow: "Our story",
-    title: "A small bakery with *big ovens*",
-    paragraphs: [
-      "Larkspur started as a market stall and grew into a corner shop with a stone oven and a line out the door on Saturdays.",
-      "We use local flour, real butter and time. No shortcuts, no preservatives.",
-    ],
-    stats: [
-      { value: "15", label: "years baking" },
-      { value: "40+", label: "bakes a week" },
-      { value: "6am", label: "ovens on" },
-    ],
-    // image: "team.jpg",
+    eyebrow: "About",
+    title: "A workshop, *not a showroom*",
+    paragraphs: ["Kestrel began in a garage with one stand and a borrowed pump. Today three mechanics fix what you ride."],
+    stats: [{ value: "12", label: "years open" }, { value: "40", label: "bikes a week" }, { value: "4.9", label: "average review" }],
+    art: "gear", // or image: "team.jpg"
   },
 
   gallery: {
-    eyebrow: "Gallery",
-    title: "From the counter",
-    intro: "A few things you might find when you walk in.",
-    // hue (0-360) colours the generated tile. art picks its drawing: dawn, rings, tiles, waves, bloom, arch.
-    // Add image: "file.jpg" to use a real photo from public/ instead.
-    items: [
-      { caption: "Morning loaves", hue: 45, art: "dawn" },
-      { caption: "Cardamom buns", hue: 25, art: "rings" },
-      { caption: "Berry tarts", hue: 350, art: "bloom" },
-      { caption: "Seeded rye", hue: 75, art: "tiles" },
-      { caption: "Flat whites", hue: 55, art: "waves" },
-      { caption: "Lemon cake", hue: 95, art: "arch" },
+    eyebrow: "Work",
+    title: "On the stand this week",
+    items: [ // art or image, plus optional note, hue (0-360), shape: "wide" | "square"
+      { caption: "Steel tourer rebuild", art: "bike", note: "3 days" },
+      { caption: "Brake bleed", art: "drop", note: "1 hour" },
+      { caption: "Custom wheel build", art: "ripples", note: "2 days" },
+    ],
+  },
+
+  team: {
+    eyebrow: "Team",
+    title: "Who has your bike",
+    items: [ // add image: "name.jpg" for a photo
+      { name: "Sam Example", role: "Head mechanic" },
+      { name: "Alex Sample", role: "E-bike specialist" },
+      { name: "Jo Placeholder", role: "Front desk" },
     ],
   },
 
   testimonials: {
-    tone: "contrast",
-    eyebrow: "Kind words",
-    title: "What the neighbours say",
+    eyebrow: "Reviews",
+    title: "Riders say",
     items: [
-      { quote: "The best sourdough in the neighbourhood. I plan my Saturday around it.", name: "Sample Customer", role: "Regular" },
-      { quote: "They made our wedding cake and it vanished in ten minutes.", name: "Another Customer", role: "Wedding client" },
-      { quote: "Friendly staff, warm room, perfect croissant.", name: "Third Customer", role: "Neighbour" },
+      { quote: "Dropped it off at eight, rode it home at five. Shifts better than new.", name: "Sample Rider", role: "Commuter" },
+      { quote: "Honest advice. They talked me out of a repair I did not need.", name: "Another Rider", role: "Weekend rider" },
     ],
   },
 
-  // Price lists or opening hours go in `tables` (rows are [label, value]).
-  // For product tiers use `plans` instead:
-  // plans: [{ name: "Starter", price: "$9", period: "per month", text: "For trying it out.",
-  //           features: ["One thing", "Another"], cta: { label: "Choose", href: "#contact" }, featured: true }]
   pricing: {
-    eyebrow: "Prices and hours",
-    title: "Simple prices, *early hours*",
-    tables: [
-      { heading: "Favourites", rows: [["Sourdough loaf", "$7"], ["Croissant", "$4"], ["Cardamom bun", "$4.50"], ["Flat white", "$4"], ["Slice of cake", "$6"]] },
-      { heading: "Opening hours", rows: [["Monday to Friday", "7am - 5pm"], ["Saturday", "7am - 4pm"], ["Sunday", "8am - 2pm"]] },
+    eyebrow: "Prices",
+    title: "Fixed prices, *no surprises*",
+    tables: [ // rows are [label, value, optional small note]
+      { heading: "Servicing", rows: [["Basic tune-up", "$45"], ["Full service", "$95", "Includes cables"], ["Complete rebuild", "$190"]] },
+      { heading: "Repairs", rows: [["Puncture", "$12"], ["Brake pads, per wheel", "$18"]] },
     ],
+  },
+
+  hours: {
+    eyebrow: "Hours",
+    title: "Open early, *six days*",
+    rows: [["Monday to Friday", "8am to 6pm"], ["Saturday", "9am to 4pm"], ["Sunday", "Closed"]],
+    note: "Late pick-up until 7pm on Thursdays.",
   },
 
   faq: {
-    tone: "tint",
     eyebrow: "Questions",
     title: "Good to know",
-    intro: "Not answered here? Send us a message below.",
     items: [
-      { q: "Can I order a custom cake?", a: "Yes. Send us a message at least a week ahead with the date, size and flavour." },
-      { q: "Do you have gluten-free options?", a: "Every day, though we bake in a kitchen that also uses wheat flour." },
-      { q: "Do you take card payments?", a: "We take cards and cash." },
-      { q: "Can I reserve a loaf?", a: "Message us before 5pm and we will keep one behind the counter for the next morning." },
+      { q: "Do I need to book?", a: "Booking guarantees a slot. Walk-ins are welcome when a stand is free." },
+      { q: "Can I borrow a bike?", a: "Yes, loan bikes are free during any full service." },
     ],
   },
 
+  banner: { title: "Squeaky brakes? *Call (555) 010-0123*", primary: { label: "Call now", href: "tel:+15550100123" } },
+
   contact: {
-    eyebrow: "Visit",
-    title: "Come say *hello*",
-    intro: "Message us or drop by. We usually reply the same day.",
+    eyebrow: "Contact",
+    title: "Book your bike *in*",
+    intro: "We reply the same day with a quote.",
     details: [
       { label: "Address", value: "12 Example Street, Sampletown" },
       { label: "Phone", value: "(555) 010-0123", href: "tel:+15550100123" },
       { label: "Email", value: "hello@example.com", href: "mailto:hello@example.com" },
     ],
-    // Delete `form` to show only the details.
-    form: {
-      title: "Send a message",
-      submit: "Send message",
-      successTitle: "Message ready",
-      success: "Thanks! This sample form does not send anywhere yet. Connect it in app.js (see the README).",
-    },
+    // sendTo opens the visitor's email app with the message. Delete `form` to show details only.
+    form: { title: "Book a service", fields: ["name", "email", "phone", "message"], submit: "Send booking", sendTo: "hello@example.com" },
   },
 
-  footer: {
-    text: "Made with flour and butter.",
-    links: [
-      { label: "Photo feed", href: "#" },
-      { label: "Newsletter", href: "#" },
-    ],
-  },
+  footer: { text: "Ride safe.", links: [{ label: "Photo feed", href: "#" }] },
 };
