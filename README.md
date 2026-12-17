@@ -1,20 +1,17 @@
 # Website starter
 
-A complete one-page site drawn from one content file. It already runs. No build step, no dependencies.
+One-page site. Edit **public/content.js** (named export `export const site = {`). These are exact matches on a fresh copy:
+- `name: "Kestrel Cycle Works"`, `look: "bold"`, `accent: ""`, `mode: "auto"`
+- `title: "Fixed by *Friday*, or it's free."`, `art: ["bike", "wrench", "gear"]`
+- `sendTo: "hello@example.com"` opens an email draft. Set a real destination or remove the form.
 
-## Make it yours
+Static ES modules. Freecode preview serves `public/index.html` with no install or build. On Linux serve public/ on $PORT. Stock freecode.jsonc selects Worker, wrangler.jsonc serves ./public. Use these exact matches first. Read individual files for missing context.
 
-1. **`public/content.js`** is the only file most requests need. Replace the sample words with the real
-   business, pick `look`, pick drawings by name. Rewriting this one file is fine.
-2. **`public/theme.css`** only if the request asks for custom fonts, corners or spacing. For a colour,
-   set `accent` in `content.js` instead.
+For a different site, supply name, tagline, look, order and the sections named in order. Keep button hrefs aligned with section IDs. The page builds navigation, title and icon automatically.
+Custom look only: **public/theme.css** (`--accent`, `--font-display`, `--font-body`, `--tint`). Leave app.js, art.js, styles.css, HTML and manifests alone for content changes.
 
-Then stop. The tab title, description, tab icon, menu and footer all build themselves from `content.js`.
-
-## Leave alone
-
-`public/app.js`, `public/art.js`, `public/styles.css`, `public/index.html`, `wrangler.jsonc`,
-`freecode.jsonc`, `LICENSE`. Do not open them for an ordinary site: every option is listed below.
+- **Page structure:** `public/index.html` loads `app.js`, which draws #header, #main and #footer. Change `order` in content.js to show or hide sections. For a custom section, add a renderer to `const renderers = {` in `public/app.js` and style it in `public/styles.css`. A separate page goes under public/, e.g. public/about.html.
+- **Photos:** put public/images/hero.webp at `image: "images/hero.webp"` instead of art. For localization change `<html lang="en">` and the skip link in public/index.html. Use `form.labels` for field names. Built-in validation and menu strings live in public/app.js.
 
 ## Looks (`look` in content.js)
 
@@ -77,22 +74,8 @@ Real photos: put the file in `public/` and write `image: "file.jpg"` in place of
 `leaf` `mail` `phone` `pin` `scissors` `shield` `smile` `sparkle` `star` `tooth` `truck` `users`
 `wheat` `wrench`. Leave `icon` out to show only the number.
 
-## Recipes
+## Examples
 
-- **Local business (bakery, cafe, salon):** put the opening hours or best price in `hero.title` or
-  `hero.facts`, list products in `services` with `price`, keep `hours` and `contact`.
-- **Clinic or service with booking:** `look: "clean"`, phone number as a `hero.facts` item with
-  `href: "tel:..."`, the same number in `cta` and `banner`, prices in `services` or `pricing.tables`.
-- **Portfolio:** `look: "elegant"` or `"mono"`, `hero.layout: "poster"`, a long `gallery` with mixed
-  `shape`, then `about`, `testimonials`, `contact`. Trim `order` to just those.
-- **Product or app landing page:** `services` for features, `pricing.plans` for tiers, `faq`.
-- **Dark site:** `mode: "dark"`.
-- **Different fonts or rounder corners:** edit the block for your look in `public/theme.css`
-  (system fonts only: the site makes no requests to other hosts).
-- **Form that really sends:** `sendTo: "you@example.com"` opens the visitor's email app. With your own
-  backend, use `action: "/api/contact"` instead: the form posts its fields there as JSON.
-- **More pages:** keep one page and add sections. Visitors scroll, and the menu links jump to them.
-
-## Run locally
-
-`npx wrangler dev`, or any static server pointed at `public/`.
+- Business: hero.facts for prices or hours, then services, hours and contact. Use form.action for JSON POST to an existing backend.
+- Portfolio: poster hero, gallery, about and contact.
+- Product: services, pricing.plans and faq.

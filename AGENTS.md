@@ -1,3 +1,4 @@
 # Project notes
 
-freecode reads this file before every change. Add anything it should always remember about this project.
+Start with `public/content.js`. Match section links to order. Check the contact destination before enabling a form.
+Keep the static entry at `public/index.html`. Preview the changed interaction before finishing.

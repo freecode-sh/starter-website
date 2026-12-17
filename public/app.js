@@ -249,6 +249,9 @@ function contactForm(cfg) {
       // No backend: opens the visitor's email app with the message filled in.
       const body = inputs.map((input) => `${form.querySelector(`[for="${input.id}"]`).textContent}: ${input.value}`).join("\n");
       window.location.href = `mailto:${cfg.sendTo}?subject=${encodeURIComponent(`${cfg.title || "Message"} - ${site.name}`)}&body=${encodeURIComponent(body)}`;
+    } else {
+      failed.textContent = "This form has no delivery address. Your message has not been sent.";
+      return;
     }
     form.reset();
     showSent(true);
